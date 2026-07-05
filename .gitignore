@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Dependencies & caches (should never be committed)
+node_modules/
+.cache/
+.npm/
+*.log
