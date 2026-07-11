@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Partouzan FC — admin panel styles (extends style.css, same palette)
+   ========================================================================== */
+
+.admin-tag {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.admin-main { padding: 2.5rem 1.25rem 4rem; }
+
+.admin-nav { flex-wrap: wrap; }
+
+.tab-link {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-link:hover { color: var(--paper); }
+
+.tab-link[aria-current="page"] {
+  color: var(--paper);
+  border-bottom-color: var(--gold);
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.admin-session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+  font-family: var(--font-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn-small { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+
+.admin-login { max-width: 26rem; margin: 3rem auto; }
+
+.tab-view .panel { margin-bottom: 2rem; }
+
+.form-row--4 { grid-template-columns: repeat(4, 1fr); }
+.form-row--5 { grid-template-columns: repeat(5, 1fr); }
+
+.form-group select {
+  width: 100%;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--paper);
+  font: inherit;
+  padding: 0.65rem 0.85rem;
+}
+
+.form-group--check {
+  display: flex;
+  align-items: end;
+  padding-bottom: 0.65rem;
+}
+
+.form-group--check label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.form-group--check input { width: auto; accent-color: var(--purple); }
+
+.admin-hint { color: var(--muted); font-size: 0.95rem; margin: -0.5rem 0 1.25rem; }
+
+.admin-hint code {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+}
+
+.form-actions { display: flex; gap: 0.75rem; }
+
+.form-actions .btn { border: 0; cursor: pointer; }
+.form-actions .btn-ghost { border: 1px solid var(--line); }
+
+table.stats .row-actions { display: flex; gap: 0.4rem; justify-content: flex-end; }
+
+.row-actions button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.row-actions button:hover { border-color: var(--violet); }
+.row-actions button.danger:hover { border-color: var(--loss); color: var(--loss); }
+
+.message-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.message-card.is-unread { border-left: 3px solid var(--gold); }
+
+.message-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.message-card__top strong { font-family: var(--font-label); letter-spacing: 0.05em; font-size: 1.1rem; }
+
+.message-card__top .when { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+
+.message-card__contact { color: var(--violet); font-size: 0.9rem; margin-bottom: 0.75rem; }
+
+.message-card__body { color: #cfc6e2; white-space: pre-wrap; margin-bottom: 1rem; }
+
+.order-items {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+  color: #cfc6e2;
+}
+
+.order-status-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.order-status-label select {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--paper);
+  font: inherit;
+  padding: 0.3rem 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .form-row--4, .form-row--5 { grid-template-columns: 1fr 1fr; }
+  .admin-nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    background: none;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    order: 3;
+    padding-bottom: 0.75rem;
+  }
+  .admin-session { margin-left: auto; }
+}

@@ -11,3 +11,10 @@ node_modules/
 .cache/
 .npm/
 *.log
+
+# Local database & secrets
+data/
+.env
+
+# Downloaded Instagram media (recreated by sync)
+public/uploads/

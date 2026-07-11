@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Partouzan FC</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/">
+                <img src="/assets/img/crest.png" alt="Partouzan FC crest">
+                <span>Partouzan FC <small class="admin-tag">Admin</small></span>
+            </a>
+            <nav class="site-nav admin-nav" id="admin-nav" aria-label="Admin navigation" hidden>
+                <button class="tab-link" data-tab="matches" aria-current="page">Matches</button>
+                <button class="tab-link" data-tab="players">Players</button>
+                <button class="tab-link" data-tab="standings">Standings</button>
+                <button class="tab-link" data-tab="instagram">Instagram</button>
+                <button class="tab-link" data-tab="shop">Shop</button>
+                <button class="tab-link" data-tab="orders">Orders <span id="pending-badge" class="badge" hidden></span></button>
+                <button class="tab-link" data-tab="messages">Messages <span id="unread-badge" class="badge" hidden></span></button>
+                <button class="tab-link" data-tab="settings">Settings</button>
+            </nav>
+            <div class="admin-session" id="admin-session" hidden>
+                <span id="admin-username"></span>
+                <button class="btn btn-ghost btn-small" id="logout-btn">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-main">
+
+        <!-- Login -->
+        <section id="login-view" hidden>
+            <div class="panel admin-login">
+                <p class="eyebrow">Club administration</p>
+                <h2 class="section-title">Sign in</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input id="login-username" name="username" type="text" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Sign in</button>
+                    <p id="login-status" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Matches -->
+        <section class="tab-view" id="tab-matches" hidden>
+            <div class="panel">
+                <h3 id="match-form-title">Add match</h3>
+                <form id="match-form">
+                    <input type="hidden" name="id">
+                    <div class="form-row form-row--4">
+                        <div class="form-group"><label for="mf-matchday">Matchday</label><input id="mf-matchday" name="matchday" type="number" min="1" max="200"></div>
+                        <div class="form-group"><label for="mf-opponent">Opponent</label><input id="mf-opponent" name="opponent" required></div>
+                        <div class="form-group"><label for="mf-homeaway">Venue side</label>
+                            <select id="mf-homeaway" name="home_away"><option value="home">Home</option><option value="away">Away</option></select></div>
+                        <div class="form-group"><label for="mf-status">Status</label>
+                            <select id="mf-status" name="status"><option value="scheduled">Scheduled</option><option value="finished">Finished</option></select></div>
+                    </div>
+                    <div class="form-row form-row--4">
+                        <div class="form-group"><label for="mf-date">Date &amp; time</label><input id="mf-date" name="date_time" type="datetime-local" required></div>
+                        <div class="form-group"><label for="mf-venue">Venue</label><input id="mf-venue" name="venue"></div>
+                        <div class="form-group"><label for="mf-ourscore">Our score</label><input id="mf-ourscore" name="our_score" type="number" min="0" max="99"></div>
+                        <div class="form-group"><label for="mf-oppscore">Opponent score</label><input id="mf-oppscore" name="opp_score" type="number" min="0" max="99"></div>
+                    </div>
+                    <div class="form-group"><label for="mf-report">Match report (blank line = new paragraph)</label><textarea id="mf-report" name="report" rows="6"></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="mf-video">YouTube embed URL (https://www.youtube.com/embed/…)</label><input id="mf-video" name="video_url"></div>
+                        <div class="form-group"><label for="mf-image">Image URL (/assets/img/… or https://…)</label><input id="mf-image" name="image_url"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Save match</button>
+                        <button class="btn btn-ghost" type="button" id="match-cancel" hidden>Cancel edit</button>
+                    </div>
+                    <p class="form-status" data-status="matches" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="table-wrap"><table class="stats" id="matches-table"></table></div>
+        </section>
+
+        <!-- Players -->
+        <section class="tab-view" id="tab-players" hidden>
+            <div class="panel">
+                <h3 id="player-form-title">Add player</h3>
+                <form id="player-form">
+                    <input type="hidden" name="id">
+                    <div class="form-row form-row--4">
+                        <div class="form-group"><label for="pf-number">Shirt #</label><input id="pf-number" name="number" type="number" min="1" max="99"></div>
+                        <div class="form-group"><label for="pf-name">Name</label><input id="pf-name" name="name" required></div>
+                        <div class="form-group"><label for="pf-position">Position</label>
+                            <select id="pf-position" name="position">
+                                <option>Goalkeeper</option><option>Defender</option><option selected>Midfielder</option><option>Forward</option>
+                            </select></div>
+                        <div class="form-group form-group--check"><label><input type="checkbox" name="is_captain"> Captain</label></div>
+                    </div>
+                    <div class="form-row form-row--5">
+                        <div class="form-group"><label for="pf-goals">Goals</label><input id="pf-goals" name="goals" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="pf-assists">Assists</label><input id="pf-assists" name="assists" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="pf-yellow">Yellow</label><input id="pf-yellow" name="yellow_cards" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="pf-red">Red</label><input id="pf-red" name="red_cards" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="pf-caps">Caps</label><input id="pf-caps" name="appearances" type="number" min="0" value="0"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Save player</button>
+                        <button class="btn btn-ghost" type="button" id="player-cancel" hidden>Cancel edit</button>
+                    </div>
+                    <p class="form-status" data-status="players" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="table-wrap"><table class="stats" id="players-table"></table></div>
+        </section>
+
+        <!-- Standings -->
+        <section class="tab-view" id="tab-standings" hidden>
+            <div class="panel">
+                <h3 id="standing-form-title">Add team</h3>
+                <form id="standing-form">
+                    <input type="hidden" name="id">
+                    <div class="form-row form-row--4">
+                        <div class="form-group"><label for="sf-team">Team</label><input id="sf-team" name="team" required></div>
+                        <div class="form-group"><label for="sf-played">Played</label><input id="sf-played" name="played" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="sf-wins">Wins</label><input id="sf-wins" name="wins" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="sf-draws">Draws</label><input id="sf-draws" name="draws" type="number" min="0" value="0"></div>
+                    </div>
+                    <div class="form-row form-row--5">
+                        <div class="form-group"><label for="sf-losses">Losses</label><input id="sf-losses" name="losses" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="sf-gf">Goals for</label><input id="sf-gf" name="goals_for" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="sf-ga">Goals against</label><input id="sf-ga" name="goals_against" type="number" min="0" value="0"></div>
+                        <div class="form-group"><label for="sf-points">Points</label><input id="sf-points" name="points" type="number" min="0" value="0"></div>
+                        <div class="form-group form-group--check"><label><input type="checkbox" name="is_us"> This is us</label></div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Save team</button>
+                        <button class="btn btn-ghost" type="button" id="standing-cancel" hidden>Cancel edit</button>
+                    </div>
+                    <p class="form-status" data-status="standings" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="table-wrap"><table class="stats" id="standings-table"></table></div>
+        </section>
+
+        <!-- Instagram -->
+        <section class="tab-view" id="tab-instagram" hidden>
+            <div class="panel">
+                <h3>Automatic sync (Instagram API — free)</h3>
+                <p class="admin-hint">Connect the club's Instagram account once and every post appears on the Social page automatically (checked every 6 hours; the token renews itself).
+                   Setup: switch the account to <strong>Professional</strong> (free, in the Instagram app) &rarr; create an app at <a href="https://developers.facebook.com/" target="_blank" rel="noopener">developers.facebook.com</a> with the <em>Instagram API with Instagram Login</em> product &rarr; generate a <em>long-lived access token</em> for the account &rarr; paste it below.</p>
+                <p class="admin-hint" id="ig-sync-status">Status: not configured.</p>
+                <form id="instagram-token-form">
+                    <div class="form-group">
+                        <label for="if-token">Long-lived access token</label>
+                        <input id="if-token" name="token" type="password" autocomplete="off" placeholder="IGQW…">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Save token &amp; sync</button>
+                        <button class="btn btn-ghost" type="button" id="ig-sync-now">Sync now</button>
+                    </div>
+                    <p class="form-status" data-status="instagram-sync" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Add Instagram post</h3>
+                <p class="admin-hint">Open the post on Instagram, copy its link (e.g. <code>https://www.instagram.com/p/ABC123/</code> or <code>…/reel/ABC123/</code>) and paste it here. It appears instantly on the public Social page.</p>
+                <form id="instagram-form">
+                    <div class="form-group">
+                        <label for="if-url">Post or reel URL</label>
+                        <input id="if-url" name="url" type="url" placeholder="https://www.instagram.com/p/…" required>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Add post</button>
+                    </div>
+                    <p class="form-status" data-status="instagram" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="table-wrap"><table class="stats" id="instagram-table"></table></div>
+        </section>
+
+        <!-- Shop products -->
+        <section class="tab-view" id="tab-shop" hidden>
+            <div class="panel">
+                <h3 id="product-form-title">Add product</h3>
+                <form id="product-form">
+                    <input type="hidden" name="id">
+                    <div class="form-row form-row--4">
+                        <div class="form-group"><label for="prf-name">Name</label><input id="prf-name" name="name" required></div>
+                        <div class="form-group"><label for="prf-price">Price (&euro;)</label><input id="prf-price" name="price" type="number" min="0" max="10000" step="0.01" required></div>
+                        <div class="form-group"><label for="prf-sizes">Sizes (comma-separated, blank = one size)</label><input id="prf-sizes" name="sizes" placeholder="S,M,L,XL"></div>
+                        <div class="form-group form-group--check"><label><input type="checkbox" name="active" checked> Visible in shop</label></div>
+                    </div>
+                    <div class="form-group"><label for="prf-image">Image URL (/assets/img/… or https://…)</label><input id="prf-image" name="image_url"></div>
+                    <div class="form-group"><label for="prf-desc">Description</label><textarea id="prf-desc" name="description" rows="3"></textarea></div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Save product</button>
+                        <button class="btn btn-ghost" type="button" id="product-cancel" hidden>Cancel edit</button>
+                    </div>
+                    <p class="form-status" data-status="shop" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="table-wrap"><table class="stats" id="products-table"></table></div>
+        </section>
+
+        <!-- Orders -->
+        <section class="tab-view" id="tab-orders" hidden>
+            <p class="form-status" data-status="orders" role="status" aria-live="polite"></p>
+            <div id="orders-list"></div>
+        </section>
+
+        <!-- Messages -->
+        <section class="tab-view" id="tab-messages" hidden>
+            <p class="form-status" data-status="messages" role="status" aria-live="polite"></p>
+            <div id="messages-list"></div>
+        </section>
+
+        <!-- Settings -->
+        <section class="tab-view" id="tab-settings" hidden>
+            <div class="panel admin-login">
+                <h3>Change password</h3>
+                <form id="password-form">
+                    <div class="form-group">
+                        <label for="cp-current">Current password</label>
+                        <input id="cp-current" name="current_password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cp-new">New password (min. 10 characters)</label>
+                        <input id="cp-new" name="new_password" type="password" autocomplete="new-password" minlength="10" required>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Update password</button>
+                    <p class="form-status" data-status="settings" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    <script src="/admin/admin.js"></script>
+</body>
+</html>
